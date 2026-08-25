@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Remplacer le domaine par le domaine officiel lors du déploiement
+Sitemap: https://www.blanclux-hotel.ci/sitemap.xml

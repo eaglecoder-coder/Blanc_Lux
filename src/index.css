@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f8f7f3;
+  --color-ink: #171717;
+  --color-coal: #1f1d1a;
+  --color-gold: #c9a96e;
+  --color-brass: #a98b52;
+  --color-sand: #e8ded0;
+  --color-ash: #6b6b6b;
+
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+
+  --animate-kenburns: kenburns 26s ease-in-out infinite alternate;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1.17);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-body text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Grain léger sur tout le site pour un rendu matière */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: #c9a96e;
+    color: #171717;
+  }
+  :focus-visible {
+    outline: 2px solid #c9a96e;
+    outline-offset: 3px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f8f7f3;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9a96e88;
+    border-radius: 8px;
+    border: 2px solid #f8f7f3;
+  }
+  input[type="date"] {
+    color-scheme: light;
+  }
+}
+
+@layer components {
+  .flabel {
+    @apply mb-2 block text-[11px] font-bold tracking-[0.18em] uppercase text-ink/60;
+  }
+  .field {
+    @apply w-full rounded-[3px] border border-ink/15 bg-white/80 px-4 py-3.5 text-[15px] text-ink transition-colors duration-300 outline-none placeholder:text-ash/60 focus:border-gold;
+  }
+  .field-error {
+    @apply border-red-400/80;
+  }
+  .link-gold {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-gold:hover,
+  .link-gold:focus-visible {
+    background-size: 100% 1px;
+  }
+}
